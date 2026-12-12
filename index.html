@@ -868,6 +868,61 @@
     }
 
     animateParticles();
-  </script>
+  <script>
+    // Apertura busta iniziale
+    function openInvitation() {
+      const overlay = document.getElementById('envelope-overlay');
+      if (overlay) {
+        overlay.classList.add('opened');
+      }
+    }
+
+    // Messaggio di conferma dopo il click sul Google Form
+    function showThanks() {
+      const thanks = document.getElementById('rsvp-thanks');
+      if (thanks) {
+        thanks.style.display = 'block';
+      }
+    }
+
+    // Conto alla rovescia verso il 4 Febbraio 2027 alle 20:30 (mese 1 = Febbraio in JS)
+    const targetDate = new Date(2027, 1, 4, 20, 30, 0).getTime();
+
+    function updateCountdown() {
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minsEl = document.getElementById('cd-mins');
+      const secsEl = document.getElementById('cd-secs');
+
+      if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
+
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        daysEl.textContent = '00';
+        hoursEl.textContent = '00';
+        minsEl.textContent = '00';
+        secsEl.textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+      daysEl.textContent = String(days).padStart(2, '0');
+      hoursEl.textContent = String(hours).padStart(2, '0');
+      minsEl.textContent = String(mins).padStart(2, '0');
+      secsEl.textContent = String(secs).padStart(2, '0');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    });
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
 </body>
 </html>
