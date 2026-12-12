@@ -18,7 +18,6 @@
       --ink-black: #0d0f12;
       --ink-charcoal: #272c35;
       --ink-muted: #525a66;
-      --silver-shine: linear-gradient(135deg, #ffffff 0%, #d8dee8 30%, #ffffff 52%, #b8c1ce 78%, #eef1f5 100%);
       --seal-metallic: radial-gradient(circle at 30% 25%, #ffffff 0%, #e1e6ed 35%, #b4bcc8 75%, #8c95a3 100%);
     }
 
@@ -41,7 +40,6 @@
       position: relative;
     }
 
-    /* Trama metallica sottile di sfondo */
     body::before {
       content: "";
       position: fixed;
@@ -60,7 +58,6 @@
       z-index: 0;
     }
 
-    /* Particelle argentate fluttuanti */
     #particles {
       position: fixed;
       inset: 0;
@@ -68,7 +65,6 @@
       z-index: 1;
     }
 
-    /* ==================== BUSTA DI APERTURA ==================== */
     #envelope-overlay {
       position: fixed;
       inset: 0;
@@ -121,7 +117,6 @@
       pointer-events: none;
     }
 
-    /* Sigillo in rilievo argento-platino con solo 18 */
     .wax-seal {
       width: 122px;
       height: 122px;
@@ -208,7 +203,6 @@
       transform: scale(1.03);
     }
 
-    /* ==================== CONTENUTO PRINCIPALE ==================== */
     main {
       position: relative;
       z-index: 2;
@@ -221,7 +215,6 @@
       text-align: center;
     }
 
-    /* HERO SECTION */
     .hero {
       min-height: 100vh;
       display: flex;
@@ -321,7 +314,6 @@
       background: linear-gradient(to bottom, var(--ink-black), transparent);
     }
 
-    /* TITOLI SEZIONI */
     .section-tag {
       font-size: 0.72rem;
       letter-spacing: 0.32em;
@@ -348,7 +340,6 @@
       line-height: 1.55;
     }
 
-    /* QUANDO & DOVE — 3 CARD */
     .details-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -418,7 +409,6 @@
       line-height: 1.5;
     }
 
-    /* CONTO ALLA ROVESCIA */
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -460,7 +450,6 @@
       font-weight: 600;
     }
 
-    /* MAPPA / LUOGO */
     .location-box {
       background: var(--card-surface);
       border: 1px solid var(--border-silver);
@@ -537,7 +526,6 @@
       box-shadow: 0 14px 30px rgba(13, 15, 18, 0.22);
     }
 
-    /* RSVP GOOGLE FORM */
     .rsvp-card {
       max-width: 620px;
       margin: 0 auto;
@@ -571,7 +559,6 @@
       color: var(--ink-charcoal);
     }
 
-    /* FOOTER */
     footer {
       position: relative;
       z-index: 2;
@@ -595,7 +582,6 @@
       color: var(--ink-muted);
     }
 
-    /* Animazione comparsa allo scroll */
     .reveal {
       opacity: 0;
       transform: translateY(24px);
@@ -612,7 +598,6 @@
 
   <canvas id="particles"></canvas>
 
-  <!-- SCHERMATA INIZIALE CON BUSTA E SIGILLO "18" -->
   <div id="envelope-overlay" onclick="openInvitation()">
     <div class="envelope-card">
       <div class="wax-seal">
@@ -624,9 +609,7 @@
     </div>
   </div>
 
-  <!-- CONTENUTO PRINCIPALE -->
   <main>
-    <!-- HERO -->
     <section class="hero">
       <p class="eyebrow">Sei cordialmente invitata/o</p>
       <div class="hero-number">18</div>
@@ -645,7 +628,6 @@
       </a>
     </section>
 
-    <!-- DETTAGLI: QUANDO & DOVE -->
     <section id="dettagli" class="reveal">
       <p class="section-tag">Dettagli</p>
       <h2 class="section-title">Quando &amp; Dove</h2>
@@ -654,7 +636,6 @@
       </p>
 
       <div class="details-grid">
-        <!-- Card 1: Data -->
         <div class="detail-card">
           <div class="detail-icon">📅</div>
           <p class="detail-label">Data</p>
@@ -662,7 +643,6 @@
           <p class="detail-sub">Segna la data in agenda</p>
         </div>
 
-        <!-- Card 2: Orario (casella centrale) -->
         <div class="detail-card">
           <div class="detail-icon">🕗</div>
           <p class="detail-label">Orario</p>
@@ -670,7 +650,6 @@
           <p class="detail-sub">Ti aspetto puntuale</p>
         </div>
 
-        <!-- Card 3: Luogo -->
         <div class="detail-card">
           <div class="detail-icon">📍</div>
           <p class="detail-label">Luogo</p>
@@ -680,7 +659,6 @@
       </div>
     </section>
 
-    <!-- CONTO ALLA ROVESCIA -->
     <section id="countdown-section" class="reveal">
       <p class="section-tag">Conto alla rovescia</p>
       <h2 class="section-title">Mancano...</h2>
@@ -706,7 +684,6 @@
       </div>
     </section>
 
-    <!-- COME ARRIVARE -->
     <section id="luogo" class="reveal">
       <p class="section-tag">Come arrivare</p>
       <h2 class="section-title">Il Luogo</h2>
@@ -740,7 +717,6 @@
       </div>
     </section>
 
-    <!-- CONFERMA PARTECIPAZIONE (GOOGLE FORM) -->
     <section id="rsvp" class="reveal">
       <p class="section-tag">Partecipazione</p>
       <h2 class="section-title">Ci sarai?</h2>
@@ -772,104 +748,6 @@
   </footer>
 
   <script>
-    // Apertura busta iniziale
-    function openInvitation() {
-      const overlay = document.getElementById('envelope-overlay');
-      overlay.classList.add('opened');
-    }
-
-    // Messaggio di conferma dopo il click sul Google Form
-    function showThanks() {
-      const thanks = document.getElementById('rsvp-thanks');
-      thanks.style.display = 'block';
-    }
-
-    // Conto alla rovescia verso il 4 Febbraio 2027 ore 20:30
-    const targetDate = new Date('2027-02-04T20:30:00').getTime();
-
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const diff = targetDate - now;
-
-      if (diff <= 0) {
-        document.getElementById('cd-days').textContent = '00';
-        document.getElementById('cd-hours').textContent = '00';
-        document.getElementById('cd-mins').textContent = '00';
-        document.getElementById('cd-secs').textContent = '00';
-        return;
-      }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const secs = Math.floor((diff % (1000 * 60)) / 1000);
-
-      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
-      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
-      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    // Animazione reveal allo scroll
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.12 });
-
-    reveals.forEach((el) => observer.observe(el));
-
-    // Particelle luminose bianco/argento sullo sfondo
-    const canvas = document.getElementById('particles');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    for (let i = 0; i < 42; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 2.4 + 0.8,
-        dx: (Math.random() - 0.5) * 0.25,
-        dy: -Math.random() * 0.35 - 0.1,
-        alpha: Math.random() * 0.65 + 0.25
-      });
-    }
-
-    function animateParticles() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach((p) => {
-        p.x += p.dx;
-        p.y += p.dy;
-
-        if (p.y < -10) p.y = canvas.height + 10;
-        if (p.x < -10) p.x = canvas.width + 10;
-        if (p.x > canvas.width + 10) p.x = -10;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
-        ctx.fill();
-      });
-      requestAnimationFrame(animateParticles);
-    }
-
-    animateParticles();
-  <script>
-    // Apertura busta iniziale
     function openInvitation() {
       const overlay = document.getElementById('envelope-overlay');
       if (overlay) {
@@ -877,7 +755,6 @@
       }
     }
 
-    // Messaggio di conferma dopo il click sul Google Form
     function showThanks() {
       const thanks = document.getElementById('rsvp-thanks');
       if (thanks) {
@@ -885,7 +762,6 @@
       }
     }
 
-    // Conto alla rovescia verso il 4 Febbraio 2027 alle 20:30 (mese 1 = Febbraio in JS)
     const targetDate = new Date(2027, 1, 4, 20, 30, 0).getTime();
 
     function updateCountdown() {
@@ -924,5 +800,63 @@
     });
     updateCountdown();
     setInterval(updateCountdown, 1000);
+
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach((el) => observer.observe(el));
+
+    const canvas = document.getElementById('particles');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    let particles = [];
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    if (canvas && ctx) {
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      for (let i = 0; i < 42; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.4 + 0.8,
+          dx: (Math.random() - 0.5) * 0.25,
+          dy: -Math.random() * 0.35 - 0.1,
+          alpha: Math.random() * 0.65 + 0.25
+        });
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.dx;
+          p.y += p.dy;
+
+          if (p.y < -10) p.y = canvas.height + 10;
+          if (p.x < -10) p.x = canvas.width + 10;
+          if (p.x > canvas.width + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(animateParticles);
+      }
+
+      animateParticles();
+    }
+  </script>
 </body>
 </html>
