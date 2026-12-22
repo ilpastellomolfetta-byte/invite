@@ -257,23 +257,29 @@
       font-weight: 600;
       font-size: 1.28em;
       letter-spacing: 0.04em;
+      color: #7c8796;
       background: linear-gradient(
         120deg,
-        #6e7785 0%,
-        #a5aebc 24%,
+        #5f6875 0%,
+        #9aa4b2 24%,
         #ffffff 45%,
-        #7f8998 62%,
-        #cfd5de 80%,
-        #6e7785 100%
+        #76808f 62%,
+        #c8d0da 80%,
+        #5f6875 100%
       );
       background-size: 220% auto;
       -webkit-background-clip: text;
       background-clip: text;
-      color: transparent;
+      -webkit-text-fill-color: transparent;
       -webkit-text-stroke: 0.45px rgba(80, 88, 100, 0.35);
       filter: drop-shadow(0 1px 1px rgba(45, 52, 62, 0.25))
               drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.9));
       animation: silverShimmer 4s linear infinite;
+    }
+
+    @keyframes silverShimmer {
+      0% { background-position: 200% center; }
+      100% { background-position: -200% center; }
     }
 
     .open-btn {
