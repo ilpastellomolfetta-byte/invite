@@ -605,13 +605,37 @@
       </div>
       <p class="envelope-kicker">Invito Speciale</p>
       <h2 class="envelope-title">Sei invitata/o ai 18 anni di <em>Paola</em></h2>
-      <button type="button" class="open-btn">Tocca per aprire</button>
+      <button type="button" class="open-btn-silver-glitter">Tocca per aprire</button>
     </div>
   </div>
 
-  <main>
+ /* NOME PAOLA - SILVER GLITTER */
+.silver-glitter {
+  background: linear-gradient(
+    135deg,
+    #777777 0%,
+    #ffffff 15%,
+    #a6a6a6 30%,
+    #ffffff 45%,
+    #858585 60%,
+    #ffffff 75%,
+    #b5b5b5 100%
+  );
+  background-size: 300% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 3px #ffffff);
+  animation: silverTextShine 3s ease-in-out infinite;
+}
+
+@keyframes silverTextShine {
+  0% { background-position: 100% center; }
+  100% { background-position: 0% center; }
+} <main>
     <section class="hero">
-      <p class="eyebrow">Sei cordialmente invitata/o</p>
+      <p class="eyebrow"<EDIZIONE LIMITATA/p>
       <div class="hero-number">18</div>
       <h1 class="hero-name">Paola</h1>
       <div class="divider-ornament">
