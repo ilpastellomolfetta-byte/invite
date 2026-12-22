@@ -250,6 +250,31 @@
       font-style: italic;
       font-weight: 600;
     }
+    .envelope-title .silver-name {
+      display: inline-block;
+      margin-top: 4px;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.28em;
+      letter-spacing: 0.04em;
+      background: linear-gradient(
+        120deg,
+        #6e7785 0%,
+        #a5aebc 24%,
+        #ffffff 45%,
+        #7f8998 62%,
+        #cfd5de 80%,
+        #6e7785 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 0.45px rgba(80, 88, 100, 0.35);
+      filter: drop-shadow(0 1px 1px rgba(45, 52, 62, 0.25))
+              drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.9));
+      animation: silverShimmer 4s linear infinite;
+    }
 
     .open-btn {
       display: inline-flex;
