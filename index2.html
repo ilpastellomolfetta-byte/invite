@@ -138,33 +138,94 @@
       animation: pulseSeal 3s infinite ease-in-out;
     }
 
+    /* Sigillo in rilievo argento-platino pulito */
+    .wax-seal {
+      width: 128px;
+      height: 128px;
+      margin: 0 auto 28px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 25%, #ffffff 0%, #e4e8ee 38%, #c3cbd6 72%, #9aa3b0 100%);
+      border: 2px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 14px 30px rgba(13, 15, 18, 0.2),
+        0 0 0 4px rgba(210, 216, 224, 0.55),
+        inset 0 4px 10px rgba(255, 255, 255, 0.95),
+        inset 0 -6px 12px rgba(90, 99, 112, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      animation: pulseSeal 3s infinite ease-in-out;
+    }
+
+    /* Doppio bordo interno tratteggiato in rilievo */
     .wax-seal::before {
       content: "";
       position: absolute;
       inset: 8px;
       border-radius: 50%;
-      border: 1.5px dashed rgba(95, 104, 118, 0.45);
+      border: 1.5px dashed rgba(100, 109, 122, 0.45);
+      box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.8);
       pointer-events: none;
       z-index: 2;
     }
 
-    .seal-svg {
-      width: 100%;
-      height: 100%;
-      display: block;
+    /* Micro-scintille bianche delicate sul sigillo */
+    .wax-seal::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 1.2px, transparent 1.6px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.85) 0 1px, transparent 1.4px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 1.4px, transparent 1.8px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.75) 0 0.9px, transparent 1.3px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 1.1px, transparent 1.5px);
+      background-position: 22% 28%, 74% 24%, 68% 72%, 30% 76%, 50% 16%;
+      background-repeat: no-repeat;
+      pointer-events: none;
+      z-index: 3;
     }
 
-    .seal-number-glitter {
+    /* Numero 18 in argento metallico pulito con riflesso */
+    .seal-18 {
+      position: relative;
+      z-index: 1;
       font-family: 'Cinzel', serif;
-      font-size: 54px;
+      font-size: 3.1rem;
       font-weight: 800;
       letter-spacing: -1px;
-      filter: drop-shadow(0 2px 1.5px rgba(45, 52, 62, 0.42)) drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.95));
+      line-height: 1;
+      background: linear-gradient(
+        120deg,
+        #6e7785 0%,
+        #a5aebc 24%,
+        #ffffff 45%,
+        #7f8998 62%,
+        #cfd5de 80%,
+        #6e7785 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 0.6px rgba(80, 88, 100, 0.45);
+      filter: drop-shadow(0 1.5px 1px rgba(45, 52, 62, 0.35))
+              drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.95));
+      animation: silverShimmer 4s linear infinite;
+    }
+
+    @keyframes silverShimmer {
+      0% { background-position: 200% center; }
+      100% { background-position: -200% center; }
     }
 
     @keyframes pulseSeal {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
+      50% { transform: scale(1.03); }
     }
 
     .envelope-kicker {
